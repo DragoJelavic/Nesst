@@ -1,18 +1,39 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
+import '../features/auth/screens/login_screen.dart';
 import '../features/dashboard/screens/dashboard_screen.dart';
 import '../features/tasks/screens/tasks_screen.dart';
 import '../features/faith/screens/faith_home_screen.dart';
 import '../features/settings/screens/more_screen.dart';
 import 'constants.dart';
 import 'strings.dart';
+import 'supabase_client.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/home',
+  refreshListenable: GoRouterRefreshStream(
+    SupabaseConfig.client.auth.onAuthStateChange,
+  ),
+  redirect: (context, state) {
+    final session = SupabaseConfig.client.auth.currentSession;
+    final isAuthed = session != null;
+    final isOnLogin = state.matchedLocation == '/login';
+
+    if (!isAuthed && !isOnLogin) return '/login';
+    if (isAuthed && isOnLogin) return '/home';
+    return null;
+  },
   routes: [
+    GoRoute(
+      path: '/login',
+      builder: (context, state) => const LoginScreen(),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return ScaffoldWithNavBar(navigationShell: navigationShell);
@@ -46,6 +67,23 @@ final appRouter = GoRouter(
     ),
   ],
 );
+
+/// Converts a Stream into a ChangeNotifier for GoRouter's refreshListenable.
+class GoRouterRefreshStream extends ChangeNotifier {
+  GoRouterRefreshStream(Stream<dynamic> stream) {
+    _subscription = stream.asBroadcastStream().listen((_) {
+      notifyListeners();
+    });
+  }
+
+  late final StreamSubscription<dynamic> _subscription;
+
+  @override
+  void dispose() {
+    _subscription.cancel();
+    super.dispose();
+  }
+}
 
 class ScaffoldWithNavBar extends StatelessWidget {
   const ScaffoldWithNavBar({super.key, required this.navigationShell});

@@ -88,7 +88,24 @@ class S {
   static const catGratitude = 'Zahvalnost';
   static const catWork = 'Posao';
 
-  // Auth
+  // Auth — errors
+  static const authError = 'Došlo je do greške. Pokušajte ponovno.';
+  static const authInvalidCredentials = 'Neispravna e-mail adresa ili lozinka.';
+  static const authEmailNotConfirmed = 'E-mail adresa nije potvrđena. Provjerite sandučić.';
+  static const authUserAlreadyExists = 'Korisnik s ovom e-mail adresom već postoji.';
+  static const authWeakPassword = 'Lozinka je preslaba. Koristite najmanje 6 znakova.';
+  static const authTooManyRequests = 'Previše pokušaja. Pričekajte i pokušajte ponovno.';
+  static const networkError = 'Nema internetske veze. Provjerite mrežu.';
+  static const passwordResetSent = 'Poveznica za obnovu lozinke poslana na e-mail.';
+  static const name = 'Ime';
+  static const signInWithApple = 'Prijavi se s Appleom';
+  static const appSubtitle = 'Za parove u vjeri';
+  static const authAppleSignInFailed = 'Prijava putem Applea nije uspjela. Pokušajte ponovno.';
+  static const fieldRequiredEmail = 'Unesite e-mail adresu';
+  static const fieldRequiredPassword = 'Unesite lozinku';
+  static const fieldRequiredName = 'Unesite ime';
+
+  // Auth — partner invite
   static const connectPartner = 'Poveži se s partnerom';
   static const createNestSubtitle = 'Stvori kod za par i podijeli ga';
   static const createNest = 'Stvori naše gnijezdo';
