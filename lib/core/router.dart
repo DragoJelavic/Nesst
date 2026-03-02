@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/screens/login_screen.dart';
+import '../features/auth/screens/partner_invite_screen.dart';
 import '../features/dashboard/screens/dashboard_screen.dart';
 import '../features/tasks/screens/tasks_screen.dart';
 import '../features/faith/screens/faith_home_screen.dart';
@@ -26,15 +27,21 @@ final appRouter = GoRouter(
     final session = SupabaseConfig.client.auth.currentSession;
     final isAuthed = session != null;
     final isOnLogin = state.matchedLocation == '/login';
+    final isOnInvite = state.matchedLocation == '/partner-invite';
 
     if (!isAuthed && !isOnLogin) return '/login';
-    if (isAuthed && isOnLogin) return '/home';
+    if (isAuthed && isOnLogin) return '/partner-invite';
+    if (!isAuthed && isOnInvite) return '/login';
     return null;
   },
   routes: [
     GoRoute(
       path: '/login',
       builder: (context, state) => const LoginScreen(),
+    ),
+    GoRoute(
+      path: '/partner-invite',
+      builder: (context, state) => const PartnerInviteScreen(),
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {

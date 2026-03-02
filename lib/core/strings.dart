@@ -132,6 +132,22 @@ class S {
   static const comingSoon = 'Uskoro';
   static const logOut = 'Odjavi se';
 
+  // Profile setup (Partner Invite + Settings)
+  static const profileSetup = 'Postavi profil';
+  static const selectGender = 'Odaberi spol';
+  static const male = 'Muški';
+  static const female = 'Ženski';
+  static const yourInviteCode = 'Tvoj kod za par';
+  static const profileSaved = 'Profil spremljen!';
+
+  // Settings / Profile
+  static const profile = 'Profil';
+  static const editProfile = 'Uredi profil';
+  static const gender = 'Spol';
+  static const logOutConfirm = 'Jeste li sigurni da se želite odjaviti?';
+  static const cancel = 'Odustani';
+  static const confirm = 'Potvrdi';
+
   // Gendered helpers
   static String prayedStatus(bool isMale) =>
       isMale ? 'Molio sam danas' : 'Molila sam danas';

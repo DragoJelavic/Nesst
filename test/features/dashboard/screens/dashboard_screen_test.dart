@@ -7,6 +7,7 @@ import 'package:nesst/features/auth/providers/auth_provider.dart';
 import 'package:nesst/features/dashboard/screens/dashboard_screen.dart';
 import 'package:nesst/features/faith/models/saint.dart';
 import 'package:nesst/features/faith/providers/faith_providers.dart';
+import 'package:nesst/features/tasks/models/task.dart';
 import 'package:nesst/features/tasks/models/task_summary.dart';
 import 'package:nesst/features/tasks/providers/task_providers.dart';
 
@@ -54,6 +55,7 @@ List<Override> get _overrides => [
       myTasksTodayProvider.overrideWith((ref) => Stream.value(_testTasks)),
       partnerTasksTodayProvider
           .overrideWith((ref) => Stream.value(<TaskSummary>[])),
+      allCoupleTasksProvider.overrideWith((ref) => Stream.value(<Task>[])),
       completedTodayCountProvider.overrideWith((ref) async => 2),
       prayForSaintProvider.overrideWithValue(() async {}),
     ];
@@ -69,7 +71,7 @@ void main() {
       await tester.pumpApp(const DashboardScreen(), overrides: _overrides);
       await tester.pumpAndSettle();
       expect(
-        find.textContaining(RegExp(r'Dobr(o jutro|ar dan|a večer)')),
+        find.textContaining(RegExp(r'Dobro jutro|Dobar dan|Dobra večer')),
         findsOneWidget,
       );
     });
