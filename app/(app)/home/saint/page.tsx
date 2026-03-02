@@ -4,6 +4,7 @@ import Link from "next/link";
 import { format } from "date-fns";
 import { hr } from "date-fns/locale";
 import { toast } from "sonner";
+import { ChevronLeft, Flame } from "lucide-react";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { useSaint } from "@/lib/hooks/use-saint";
 import { useHasPrayedToday } from "@/lib/hooks/use-prayer-streak";
@@ -33,11 +34,9 @@ export default function SaintPage() {
   const hasPrayedQ   = useHasPrayedToday(userId);
   const prayMutation = usePray(userId, couple?.id ?? null);
 
-  const saint    = saintQ.data;
+  const saint     = saintQ.data;
   const hasPrayed = hasPrayedQ.data ?? false;
-
-  const now = new Date();
-  const feastDate = format(now, "d. MMMM", { locale: hr });
+  const feastDate = format(new Date(), "d. MMMM", { locale: hr });
 
   if (saintQ.isPending) {
     return (
@@ -49,9 +48,12 @@ export default function SaintPage() {
 
   if (!saint) {
     return (
-      <div className="flex min-h-dvh flex-col bg-faith-bg px-base pt-safe">
-        <Link href="/home" className="mt-4 inline-flex items-center gap-1 text-sm text-accent">
-          ← {S.home}
+      <div className="flex min-h-dvh flex-col bg-faith-bg px-base pt-[max(env(safe-area-inset-top),20px)]">
+        <Link
+          href="/home"
+          className="mt-2 inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-faith-warm transition-colors press-scale"
+        >
+          <ChevronLeft size={24} className="text-brand" />
         </Link>
         <div className="flex flex-1 items-center justify-center">
           <p className="text-gray">Nema sveca za danas.</p>
@@ -62,22 +64,24 @@ export default function SaintPage() {
 
   return (
     <div className="min-h-dvh bg-faith-bg pb-10">
-      <div className="px-base pt-[max(env(safe-area-inset-top),16px)]">
-
+      <div className="px-base pt-[max(env(safe-area-inset-top),20px)]">
         {/* Back */}
-        <Link href="/home" className="mt-2 mb-lg inline-flex items-center gap-1 text-sm text-accent">
-          ← {S.home}
+        <Link
+          href="/home"
+          className="mt-2 mb-6 inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-faith-warm transition-colors press-scale"
+        >
+          <ChevronLeft size={24} className="text-brand" />
         </Link>
 
-        {/* Prayer circle */}
-        <div className="mb-xl flex justify-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-r from-faith-gold to-[#D4A843] shadow-md">
-            <span className="text-3xl">🕯</span>
+        {/* Icon circle */}
+        <div className="mb-8 flex justify-center">
+          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-faith-gold to-[#D4A843] shadow-md">
+            <Flame size={32} className="text-white" />
           </div>
         </div>
 
         {/* Feast info */}
-        <div className="mb-xl text-center">
+        <div className="mb-8 text-center">
           <p className="faith-label mb-1">{S.feastDayLabel}</p>
           <p className="faith-patronage">{feastDate}</p>
         </div>
@@ -89,14 +93,14 @@ export default function SaintPage() {
         )}
 
         {/* Biography */}
-        <p className="faith-body mt-xl">{saint.biography}</p>
+        <p className="faith-body mt-8">{saint.biography}</p>
 
         {/* Gold divider */}
-        <div className="my-xl h-px w-full bg-gradient-to-r from-transparent via-faith-gold to-transparent" />
+        <div className="my-8 h-px w-full bg-gradient-to-r from-transparent via-faith-gold to-transparent" />
 
         {/* Prayer section */}
-        <p className="faith-label mb-md">{S.prayerLabel}</p>
-        <p className="faith-prayer mb-xl">{saint.prayer}</p>
+        <p className="faith-label mb-4">{S.prayerLabel}</p>
+        <p className="faith-prayer mb-8">{saint.prayer}</p>
 
         {/* Pray button */}
         <PrayButton
