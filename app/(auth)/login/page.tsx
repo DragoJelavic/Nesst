@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,8 +26,8 @@ export default function LoginPage() {
     setError(null);
 
     if (isSignUp) {
-      if (!name.trim()) { setError(S.fieldRequiredName); setLoading(false); return; }
-      if (!email.trim()) { setError(S.fieldRequiredEmail); setLoading(false); return; }
+      if (!name.trim())     { setError(S.fieldRequiredName);     setLoading(false); return; }
+      if (!email.trim())    { setError(S.fieldRequiredEmail);    setLoading(false); return; }
       if (!password.trim()) { setError(S.fieldRequiredPassword); setLoading(false); return; }
       const ok = await signUpWithEmail(email, password, name);
       if (ok) {
@@ -35,7 +36,7 @@ export default function LoginPage() {
         setPassword("");
       }
     } else {
-      if (!email.trim()) { setError(S.fieldRequiredEmail); setLoading(false); return; }
+      if (!email.trim())    { setError(S.fieldRequiredEmail);    setLoading(false); return; }
       if (!password.trim()) { setError(S.fieldRequiredPassword); setLoading(false); return; }
       const ok = await signInWithEmail(email, password);
       if (ok) router.push("/partner-invite");
@@ -52,36 +53,42 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-base">
-      <div className="w-full max-w-sm space-y-xl">
+      <div className="w-full max-w-sm space-y-8">
         {/* Logo */}
         <div className="text-center">
-          <h1 className="font-display text-[40px] font-bold text-brand">Nesst</h1>
-          <p className="faith-patronage">{S.appSubtitle}</p>
+          <h1
+            className="text-[40px] font-bold text-brand"
+            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+          >
+            Nesst
+          </h1>
+          <p className="faith-patronage mt-1">{S.appSubtitle}</p>
         </div>
 
         {/* Apple Sign In */}
         <Button
           onClick={signInWithApple}
-          className="h-[52px] w-full rounded-[10px] bg-black text-base font-medium text-white hover:bg-black/90"
+          className="h-12 w-full rounded-full bg-brand text-base font-semibold text-white hover:bg-brand/90 press-scale"
         >
           {S.signInWithApple}
         </Button>
 
         {/* Divider */}
-        <div className="flex items-center gap-md">
-          <div className="h-px flex-1 bg-gray-light" />
+        <div className="flex items-center gap-3">
+          <div className="h-px flex-1 bg-gray-divider" />
           <span className="text-sm text-gray">{S.orContinueWithEmail}</span>
-          <div className="h-px flex-1 bg-gray-light" />
+          <div className="h-px flex-1 bg-gray-divider" />
         </div>
 
         {/* Email Form */}
-        <form onSubmit={handleSubmit} className="space-y-md">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           {isSignUp && (
             <Input
               placeholder={S.name}
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoComplete="name"
+              className="h-12 rounded-2xl border-gray-divider"
             />
           )}
           <Input
@@ -90,6 +97,7 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
+            className="h-12 rounded-2xl border-gray-divider"
           />
           <div className="relative">
             <Input
@@ -98,13 +106,14 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete={isSignUp ? "new-password" : "current-password"}
+              className="h-12 rounded-2xl border-gray-divider pr-12"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray"
+              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full text-gray transition-colors hover:bg-gray-divider cursor-pointer"
             >
-              {showPassword ? "🙈" : "👁"}
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
 
@@ -113,23 +122,27 @@ export default function LoginPage() {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full rounded-button bg-accent hover:bg-accent/90"
+            className="h-12 w-full rounded-full bg-accent font-semibold text-white hover:bg-accent/90 press-scale"
           >
             {isSignUp ? S.createAccount : S.signIn}
           </Button>
         </form>
 
         {/* Footer links */}
-        <div className="flex flex-col items-center gap-sm text-sm">
+        <div className="flex flex-col items-center gap-2 text-sm">
           {!isSignUp && (
-            <button type="button" onClick={handleForgotPassword} className="text-accent">
+            <button
+              type="button"
+              onClick={handleForgotPassword}
+              className="font-medium text-gray underline-offset-2 hover:underline cursor-pointer"
+            >
               {S.forgotPassword}
             </button>
           )}
           <button
             type="button"
             onClick={() => { setIsSignUp(!isSignUp); setError(null); }}
-            className="font-medium text-accent"
+            className="font-semibold text-brand cursor-pointer"
           >
             {isSignUp ? S.signIn : S.createAccount}
           </button>
