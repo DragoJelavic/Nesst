@@ -183,8 +183,50 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-bg text-brand antialiased;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
   }
+}
+
+/* Saint card gradient */
+.saint-gradient {
+  background: linear-gradient(135deg, #FDF6EF 0%, #F5EDE3 50%, #F0E4D4 100%);
+}
+
+/* Spacing & layout utilities */
+.px-base  { padding-left: 20px; padding-right: 20px; }
+.px-sm    { padding-left: 12px; padding-right: 12px; }
+.py-xs    { padding-top: 4px;  padding-bottom: 4px; }
+.p-base   { padding: 20px; }
+.pb-lg    { padding-bottom: 24px; }
+.pt-lg    { padding-top: 24px; }
+.mb-base  { margin-bottom: 20px; }
+.mb-md    { margin-bottom: 16px; }
+.gap-sm   { gap: 8px; }
+.gap-md   { gap: 12px; }
+.gap-lg   { gap: 16px; }
+.space-y-md > * + * { margin-top: 12px; }
+.space-y-lg > * + * { margin-top: 16px; }
+.space-y-xl > * + * { margin-top: 24px; }
+
+/* Border radius */
+.rounded-card   { border-radius: 16px; }
+.rounded-button { border-radius: 12px; }
+
+/* Interactive feel */
+.press-scale {
+  transition: transform 150ms ease;
+}
+.press-scale:active {
+  transform: scale(0.97);
 }
