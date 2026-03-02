@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg: #F8F9FA;
+  --color-card: #FFFFFF;
+  --color-brand: #1A1A2E;
+  --color-accent: #4A90D9;
+  --color-success: #34C759;
+  --color-pulse: #FF6B6B;
+  --color-pulse-end: #FF8E8E;
+  --color-faith-gold: #C4993D;
+  --color-faith-gold-end: #D4A843;
+  --color-faith-bg: #FDF6EF;
+  --color-faith-warm: #F5EDE3;
+  --color-faith-body: #2C2C2E;
+  --color-his: #5B8DEF;
+  --color-hers: #E991B6;
+  --color-gray: #8E8E93;
+  --color-gray-light: #E5E5EA;
+  --color-gray-divider: #F2F2F7;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Faith typography utilities */
+.faith-heading {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.faith-subheading {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.faith-body {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #2C2C2E;
+}
+
+.faith-prayer {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.faith-label {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #C4993D;
+}
+
+.faith-patronage {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  color: #C4993D;
 }
