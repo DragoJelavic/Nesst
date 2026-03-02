@@ -28,20 +28,17 @@ export default function PartnerInvitePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Auto-redirect if profile is complete
   useEffect(() => {
     if (profile && profile.couple_id && profile.name && profile.gender) {
       router.push("/home");
     }
   }, [profile, router]);
 
-  // Pre-fill name from profile
   useEffect(() => {
     if (profile?.name) setName(profile.name);
     if (profile?.gender) setGender(profile.gender);
   }, [profile]);
 
-  // Watch for partner joining
   useEffect(() => {
     if (couple?.id && step === "created") {
       const cleanup = watchForPartner(couple.id);
@@ -49,7 +46,6 @@ export default function PartnerInvitePage() {
     }
   }, [couple, step, watchForPartner]);
 
-  // Partner joined — advance to profile setup
   useEffect(() => {
     if (partnerJoined && step === "created") {
       setStep("profileSetup");
@@ -98,33 +94,46 @@ export default function PartnerInvitePage() {
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-base">
-      <div className="w-full max-w-sm space-y-xl">
+      <div className="w-full max-w-sm space-y-8">
         <div className="text-center">
-          <h1 className="font-display text-[28px] font-bold text-brand">{S.connectPartner}</h1>
-          <p className="mt-sm text-sm text-gray">{S.createNestSubtitle}</p>
+          <h1 className="text-[28px] font-bold text-brand">{S.connectPartner}</h1>
+          <p className="mt-2 text-sm text-gray">{S.createNestSubtitle}</p>
         </div>
 
         {step === "initial" && (
-          <div className="space-y-md">
-            <Button onClick={handleCreate} disabled={loading} className="w-full rounded-button bg-accent hover:bg-accent/90">
+          <div className="flex flex-col gap-3">
+            <Button
+              onClick={handleCreate}
+              disabled={loading}
+              className="h-12 w-full rounded-full bg-accent font-semibold text-white hover:bg-accent/90 press-scale"
+            >
               {S.createNest}
             </Button>
-            <Button variant="outline" onClick={() => setStep("joining")} className="w-full rounded-button">
+            <Button
+              variant="outline"
+              onClick={() => setStep("joining")}
+              className="h-12 w-full rounded-full font-semibold"
+            >
               {S.joinHere}
             </Button>
           </div>
         )}
 
         {step === "created" && couple && (
-          <div className="space-y-lg text-center">
+          <div className="flex flex-col items-center gap-6 text-center">
             <p className="faith-label">{S.yourInviteCode}</p>
-            <p className="font-mono text-[28px] font-bold tracking-[4px] text-brand">
-              {couple.invite_code}
-            </p>
-            <Button onClick={() => shareInviteCode(couple.invite_code)} className="rounded-button bg-accent hover:bg-accent/90">
+            <div className="rounded-2xl border border-gray-divider bg-white px-8 py-4 shadow-sm">
+              <p className="font-mono text-[32px] font-bold tracking-[6px] text-brand">
+                {couple.invite_code}
+              </p>
+            </div>
+            <Button
+              onClick={() => shareInviteCode(couple.invite_code)}
+              className="h-12 rounded-full bg-accent px-8 font-semibold text-white hover:bg-accent/90 press-scale"
+            >
               {S.shareCode}
             </Button>
-            <div className="flex items-center justify-center gap-sm">
+            <div className="flex items-center gap-2">
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-accent border-t-transparent" />
               <span className="text-sm text-gray">{S.waitingForPartner}</span>
             </div>
@@ -132,20 +141,28 @@ export default function PartnerInvitePage() {
         )}
 
         {step === "joining" && (
-          <div className="space-y-md">
+          <div className="flex flex-col gap-3">
             <Input
               placeholder="ABC123"
               value={joinCode}
               onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
               maxLength={6}
-              className="text-center font-mono text-xl uppercase tracking-[4px]"
+              className="h-12 rounded-2xl border-gray-divider text-center font-mono text-xl uppercase tracking-[4px]"
             />
             {error && <p className="text-center text-sm text-pulse">{error}</p>}
-            <Button onClick={handleJoin} disabled={loading || joinCode.length < 6} className="w-full rounded-button bg-accent hover:bg-accent/90">
+            <Button
+              onClick={handleJoin}
+              disabled={loading || joinCode.length < 6}
+              className="h-12 w-full rounded-full bg-accent font-semibold text-white hover:bg-accent/90 press-scale"
+            >
               {S.join}
             </Button>
-            <Button variant="ghost" onClick={() => { setStep("initial"); setError(null); }} className="w-full">
-              ←
+            <Button
+              variant="ghost"
+              onClick={() => { setStep("initial"); setError(null); }}
+              className="h-12 w-full rounded-full"
+            >
+              ← Natrag
             </Button>
           </div>
         )}
@@ -171,22 +188,27 @@ function ProfileSetup({
 }) {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-base">
-      <div className="w-full max-w-sm space-y-xl">
-        <h2 className="text-center text-xl font-bold text-brand">{S.profileSetup}</h2>
+      <div className="w-full max-w-sm space-y-6">
+        <h2 className="text-center text-[24px] font-bold text-brand">{S.profileSetup}</h2>
         <Input
           placeholder={S.name}
           value={name}
           onChange={(e) => setName(e.target.value)}
           autoComplete="name"
+          className="h-12 rounded-2xl border-gray-divider"
         />
-        <div className="space-y-sm">
+        <div className="space-y-2">
           <p className="text-sm font-medium text-gray">{S.selectGender}</p>
-          <div className="flex gap-md">
+          <div className="flex gap-3">
             <GenderChip label={S.male}   selected={gender === "M"} color="#5B8DEF" onSelect={() => setGender("M")} />
             <GenderChip label={S.female} selected={gender === "F"} color="#E991B6" onSelect={() => setGender("F")} />
           </div>
         </div>
-        <Button onClick={onSave} disabled={loading || !name.trim() || !gender} className="w-full rounded-button bg-accent hover:bg-accent/90">
+        <Button
+          onClick={onSave}
+          disabled={loading || !name.trim() || !gender}
+          className="h-12 w-full rounded-full bg-accent font-semibold text-white hover:bg-accent/90 press-scale"
+        >
           {S.save}
         </Button>
       </div>
