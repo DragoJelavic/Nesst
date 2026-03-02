@@ -7,7 +7,7 @@ import { PRIORITY_ORDER } from "@/lib/constants";
 import { todayDateString } from "@/lib/utils/dates";
 import type { Task } from "@/lib/types";
 
-export type TaskSegment = "today" | "all" | "mine" | "done";
+export type TaskSegment = "today" | "all" | "mine" | "done" | "overdue";
 
 export function useTasks(coupleId: string | null, userId: string | null) {
   const supabase = createClient();
@@ -57,6 +57,8 @@ export function useTasks(coupleId: string | null, userId: string | null) {
           return !t.is_completed && t.assigned_to === userId;
         case "done":
           return t.is_completed;
+        case "overdue":
+          return !t.is_completed && !!t.due_date && t.due_date <= today;
       }
     });
 
@@ -137,6 +139,16 @@ export function useTasks(coupleId: string | null, userId: string | null) {
     },
   });
 
+  const updateTask = useMutation({
+    mutationFn: async ({ taskId, updates }: { taskId: string; updates: Partial<Task> }) => {
+      const { error } = await supabase.from("tasks").update(updates).eq("id", taskId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tasks", coupleId] });
+    },
+  });
+
   return {
     tasks: filteredTasks,
     myTasksToday,
@@ -148,5 +160,6 @@ export function useTasks(coupleId: string | null, userId: string | null) {
     createTask,
     toggleComplete,
     deleteTask,
+    updateTask,
   };
 }

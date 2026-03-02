@@ -62,6 +62,28 @@ export const S = {
   noTasks: "Nema zadataka",
   allDone: "Sve je gotovo!",
 
+  // Tasks – new
+  editTask: "Uredi zadatak",
+  deleteTask: "Obriši zadatak",
+  dospijeva: "Dospijeva",
+  dueDateToday: "Danas",
+  dueDateTomorrow: "Sutra",
+  dueDateOverdue: "Kašnjenje",
+
+  // Krunica
+  krunica: "Krunica",
+  krunicaStart: "Pomoli se krunice",
+  krunicaFinish: "Završi krunicu",
+  krunicaCompleted: "Krunica izmolena",
+  krunicaClose: "Zatvori",
+  krunicaUvod: "Uvodni dio",
+  krunicaZavrstak: "Završetak",
+  radosnaOtajstva: "Radosna otajstva",
+  zalosnaOtajstva: "Žalosna otajstva",
+  slavnaOtajstva: "Slavna otajstva",
+  otajstvaSwjetla: "Otajstva svjetla",
+  catKrunica: "Krunica",
+
   // Faith
   whatToPrayFor: "Za što želite moliti?",
   searchPlaceholder: "npr. strpljivost, teška vremena, brak...",
