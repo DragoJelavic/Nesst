@@ -49,63 +49,66 @@ export default function HomePage() {
     );
   }
 
-  const firstName    = profile?.name?.split(" ")[0] ?? "";
-  const dateStr      = format(new Date(), "EEEE, d. MMMM", { locale: hr });
-  const hasPartner   = !!couple?.partner2_id;
+  const firstName  = profile?.name?.split(" ")[0] ?? "";
+  const dateStr    = format(new Date(), "EEEE, d. MMMM", { locale: hr });
+  const hasPartner = !!couple?.partner2_id;
 
   return (
-    <div className="space-y-base px-base pb-6 pt-[max(env(safe-area-inset-top),16px)]">
-      <div className="relative flex flex-col pt-4">
+    <div className="flex flex-col gap-5 px-base pb-[calc(64px+env(safe-area-inset-bottom))] pt-[max(env(safe-area-inset-top),20px)]">
+      {/* Header */}
+      <div className="relative flex items-start pt-2">
         <div className="pr-14">
-          <h1 className="text-xl font-bold text-brand">{S.greeting()}{firstName ? `, ${firstName}` : ""}</h1>
-          <p className="mt-0.5 text-sm capitalize text-gray">{dateStr}</p>
+          <h1 className="text-[28px] font-semibold leading-tight text-brand">
+            {S.greeting()}{firstName ? `, ${firstName}` : ""}
+          </h1>
+          <p className="mt-1 text-sm capitalize text-gray">{dateStr}</p>
         </div>
-        <div className="absolute right-0 top-4">
+        <div className="absolute right-0 top-2">
           <CouplePulseBadge score={coupleWeekQ.data ?? 0} />
         </div>
       </div>
 
+      {/* Saint card */}
       <SaintCard saint={saintQ.data} loading={saintQ.isPending} />
 
+      {/* Pray button */}
       <PrayButton
         hasPrayed={hasPrayedQ.data ?? false}
         loading={prayMut.isPending}
         onPray={() => prayMut.mutate(undefined, { onSuccess: () => toast.success(S.prayedBlessing) })}
       />
 
+      {/* My tasks */}
       <div>
-        <h2 className="mb-2 text-base font-semibold text-brand">{S.myTasks}</h2>
-        <div className="overflow-hidden rounded-card bg-card">
-          {myTasksToday.length === 0 ? (
-            <p className="px-base py-3 text-sm text-gray">{S.allDone}</p>
+        <p className="faith-label mb-3">{S.myTasks}</p>
+        {myTasksToday.length === 0 ? (
+          <p className="text-sm text-gray">{S.allDone}</p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {myTasksToday.slice(0, 3).map((task) => (
+              <li key={task.id}>
+                <TaskRow task={task} userId={user?.id ?? null} onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Partner tasks */}
+      {hasPartner && (
+        <div className="opacity-70">
+          <p className="faith-label mb-3">{S.partnerTasks(true)}</p>
+          {partnerTasksToday.length === 0 ? (
+            <p className="text-sm text-gray">{S.allDone}</p>
           ) : (
-            <ul>
-              {myTasksToday.map((task, i) => (
-                <li key={task.id} className={i < myTasksToday.length - 1 ? "border-b border-gray-divider" : ""}>
-                  <TaskRow task={task} userId={user?.id ?? null} onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} />
+            <ul className="flex flex-col gap-3">
+              {partnerTasksToday.slice(0, 3).map((task) => (
+                <li key={task.id}>
+                  <TaskRow task={task} userId={user?.id ?? null} isPartnerTask onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} />
                 </li>
               ))}
             </ul>
           )}
-        </div>
-      </div>
-
-      {hasPartner && (
-        <div className="opacity-70">
-          <h2 className="mb-2 text-base font-semibold text-brand">{S.partnerTasks(true)}</h2>
-          <div className="overflow-hidden rounded-card bg-card">
-            {partnerTasksToday.length === 0 ? (
-              <p className="px-base py-3 text-sm text-gray">{S.allDone}</p>
-            ) : (
-              <ul>
-                {partnerTasksToday.map((task, i) => (
-                  <li key={task.id} className={i < partnerTasksToday.length - 1 ? "border-b border-gray-divider" : ""}>
-                    <TaskRow task={task} userId={user?.id ?? null} isPartnerTask onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
         </div>
       )}
 
