@@ -7,6 +7,7 @@ import '../features/auth/screens/login_screen.dart';
 import '../features/dashboard/screens/dashboard_screen.dart';
 import '../features/tasks/screens/tasks_screen.dart';
 import '../features/faith/screens/faith_home_screen.dart';
+import '../features/faith/screens/saint_detail_screen.dart';
 import '../features/settings/screens/more_screen.dart';
 import 'constants.dart';
 import 'strings.dart';
@@ -43,6 +44,13 @@ final appRouter = GoRouter(
           GoRoute(
             path: '/home',
             builder: (context, state) => const DashboardScreen(),
+            routes: [
+              GoRoute(
+                path: 'saint',
+                parentNavigatorKey: _rootNavigatorKey,
+                builder: (context, state) => const SaintDetailScreen(),
+              ),
+            ],
           ),
         ]),
         StatefulShellBranch(routes: [
