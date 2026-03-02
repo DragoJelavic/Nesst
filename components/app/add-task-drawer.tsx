@@ -96,13 +96,13 @@ export function AddTaskDrawer({ open, onClose, onSave, userId, coupleId }: AddTa
           </DrawerTitle>
         </DrawerHeader>
 
-        <div className="flex-1 overflow-y-auto px-4 pb-2">
+        <div className="flex-1 overflow-y-auto px-base pb-2">
           <Input
             ref={inputRef}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={S.taskPlaceholder}
-            className="mb-5 h-11 rounded-card border-gray-light bg-bg text-sm placeholder:text-gray focus-visible:border-accent focus-visible:ring-accent/20"
+            className="mb-5 h-11 rounded-2xl border border-gray-divider bg-bg text-sm placeholder:text-gray focus-visible:border-accent focus-visible:ring-accent/20"
             onKeyDown={(e) => { if (e.key === "Enter" && title.trim()) handleSave(); }}
           />
 
@@ -142,7 +142,7 @@ export function AddTaskDrawer({ open, onClose, onSave, userId, coupleId }: AddTa
               onChange={(e) => setNotes(e.target.value)}
               placeholder={S.addNotes}
               rows={2}
-              className="w-full resize-none rounded-card border border-gray-light bg-bg px-3 py-2.5 text-sm text-brand placeholder:text-gray outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20"
+              className="w-full resize-none rounded-2xl border border-gray-divider bg-bg px-3 py-2.5 text-sm text-brand placeholder:text-gray outline-none transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/20"
             />
           </div>
         </div>
@@ -151,7 +151,7 @@ export function AddTaskDrawer({ open, onClose, onSave, userId, coupleId }: AddTa
           <Button
             onClick={handleSave}
             disabled={!title.trim()}
-            className="h-11 w-full rounded-button bg-accent text-sm font-semibold text-white hover:bg-accent/90 disabled:opacity-40"
+            className="h-11 w-full rounded-full bg-accent text-sm font-semibold text-white hover:bg-accent/90 disabled:opacity-40 press-scale"
           >
             {S.save}
           </Button>
@@ -176,10 +176,10 @@ function Chip({ selected, onClick, children }: { selected: boolean; onClick: () 
       type="button"
       onClick={onClick}
       className={cn(
-        "flex items-center rounded-button px-3 py-1.5 text-xs font-medium transition-colors",
+        "flex cursor-pointer items-center rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-200 press-scale",
         selected
           ? "bg-accent text-white"
-          : "border border-gray-light bg-card text-brand hover:bg-gray-divider"
+          : "border border-gray-divider bg-card text-brand hover:border-accent/40"
       )}
     >
       {children}
