@@ -11,7 +11,7 @@ export function PrayButton({ hasPrayed, onPray, loading }: PrayButtonProps) {
     return (
       <button
         disabled
-        className="flex h-[52px] w-full cursor-not-allowed items-center justify-center rounded-button bg-success text-base font-semibold text-white opacity-90"
+        className="flex h-12 w-full cursor-not-allowed items-center justify-center rounded-full bg-success text-base font-semibold text-white opacity-90 transition-all duration-200"
       >
         {S.prayedToday}
       </button>
@@ -22,7 +22,7 @@ export function PrayButton({ hasPrayed, onPray, loading }: PrayButtonProps) {
     <button
       onClick={onPray}
       disabled={loading}
-      className="flex h-[52px] w-full items-center justify-center rounded-button bg-gradient-to-r from-faith-gold to-[#D4A843] text-base font-semibold text-white disabled:opacity-60"
+      className="flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-faith-gold to-[#D4A843] text-base font-semibold text-white press-scale transition-all duration-200 disabled:opacity-60"
     >
       {S.prayButton}
     </button>
