@@ -2,30 +2,14 @@
 
 import Link from "next/link";
 import {
-  Sun,
-  Heart,
-  Users,
-  Home,
-  Church,
-  BookOpen,
-  Calendar,
-  Flame,
-  HandHeart,
-  Briefcase,
+  Sun, Heart, Users, Home, Church,
+  BookOpen, Calendar, Flame, HandHeart, Briefcase,
 } from "lucide-react";
 import type { LucideProps } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ComponentType<LucideProps>> = {
-  Sun,
-  Heart,
-  Users,
-  Home,
-  Church,
-  BookOpen,
-  Calendar,
-  Flame,
-  HandHeart,
-  Briefcase,
+  Sun, Heart, Users, Home, Church,
+  BookOpen, Calendar, Flame, HandHeart, Briefcase,
   Cross: Flame,
 };
 
@@ -41,10 +25,10 @@ export function CategoryCard({ categoryKey, label, iconName }: CategoryCardProps
   return (
     <Link
       href={`/faith/prayers/${categoryKey}`}
-      className="flex aspect-[2.2/1] flex-col justify-between rounded-card border border-gray-divider bg-card p-base shadow-sm transition-shadow hover:shadow-md active:shadow-sm"
+      className="flex flex-col rounded-2xl border border-gray-divider bg-card p-4 shadow-sm hover:border-faith-gold/40 hover:shadow-md transition-all duration-200 cursor-pointer press-scale"
     >
-      <Icon size={22} className="text-faith-gold" />
-      <span className="faith-label block">{label}</span>
+      <Icon size={20} className="text-faith-gold" />
+      <span className="mt-3 text-sm font-medium text-brand">{label}</span>
     </Link>
   );
 }
