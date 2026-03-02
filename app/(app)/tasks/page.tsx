@@ -34,8 +34,8 @@ export default function TasksPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-bg pb-[calc(56px+env(safe-area-inset-bottom))]">
-      <header className="sticky top-0 z-20 bg-bg px-base pt-12 pb-3">
+    <div className="flex min-h-dvh flex-col bg-bg pb-[calc(64px+env(safe-area-inset-bottom))]">
+      <header className="sticky top-0 z-20 bg-bg px-base pt-[max(env(safe-area-inset-top),20px)] pb-3">
         <h1 className="text-xl font-bold text-brand">{S.tasks}</h1>
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
           {SEGMENTS.map(({ key, label }) => (
@@ -44,8 +44,10 @@ export default function TasksPage() {
               type="button"
               onClick={() => setSegment(key)}
               className={cn(
-                "shrink-0 rounded-button px-base py-1.5 text-sm font-medium transition-colors",
-                segment === key ? "bg-accent text-white" : "border border-gray-light bg-card text-gray"
+                "shrink-0 rounded-full px-base py-1.5 text-sm font-medium transition-all duration-200 press-scale cursor-pointer",
+                segment === key
+                  ? "bg-brand text-white"
+                  : "border border-gray-divider bg-card text-gray hover:border-brand/30"
               )}
             >
               {label}
@@ -85,7 +87,7 @@ export default function TasksPage() {
         type="button"
         aria-label="Novi zadatak"
         onClick={() => setDrawerOpen(true)}
-        className="fixed bottom-[calc(64px+env(safe-area-inset-bottom))] right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-lg transition-transform active:scale-95"
+        className="fixed bottom-[calc(72px+env(safe-area-inset-bottom))] right-4 z-30 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-accent text-white shadow-lg press-scale transition-all duration-200"
       >
         <Plus size={26} strokeWidth={2.5} />
       </button>
