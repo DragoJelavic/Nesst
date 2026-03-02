@@ -15,8 +15,8 @@ export function GenderChip({ label, selected, color, onSelect }: GenderChipProps
       type="button"
       onClick={onSelect}
       className={cn(
-        "rounded-full px-xl py-sm text-sm font-medium transition-all duration-200 border-2",
-        selected ? "text-white" : "bg-white text-brand border-gray-light"
+        "flex h-11 items-center justify-center rounded-full border-2 px-6 text-sm font-medium transition-all duration-200 press-scale cursor-pointer",
+        selected ? "text-white" : "bg-white text-brand border-gray-divider hover:border-gray-light"
       )}
       style={selected ? { backgroundColor: color, borderColor: color } : undefined}
     >
