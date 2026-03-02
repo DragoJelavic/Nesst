@@ -89,18 +89,21 @@ class SaintCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           Row(
             children: [
-              GestureDetector(
-                onTap: onTap,
-                child: Text(
-                  S.readPrayer,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.accent,
+              Flexible(
+                child: GestureDetector(
+                  onTap: onTap,
+                  child: Text(
+                    S.readPrayer,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.accent,
+                    ),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: AppSpacing.sm),
               SizedBox(
                 width: 140,
                 height: 36,
