@@ -142,7 +142,7 @@ export function useTasks(coupleId: string | null, userId: string | null) {
     myTasksToday,
     partnerTasksToday,
     completedTodayCount: completedTodayCount.data ?? 0,
-    isLoading: allTasks.isPending,
+    isLoading: allTasks.isLoading,
     segment,
     setSegment,
     createTask,

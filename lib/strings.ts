@@ -66,7 +66,7 @@ export const S = {
   whatToPrayFor: "Za što želite moliti?",
   searchPlaceholder: "npr. strpljivost, teška vremena, brak...",
   browsePrayers: "Pretraži molitve",
-  prayButton: "Moli",
+  prayButton: "Pomolili smo se",
   ordinaryTime: "Vrijeme kroz godinu",
   advent: "Došašće",
   lent: "Korizma",

@@ -90,8 +90,8 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: #4A90D9;
+  --color-accent-foreground: #FFFFFF;
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
