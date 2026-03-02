@@ -41,11 +41,15 @@ void main() {
     FlutterError.onError = (details) {
       final msg = details.toString();
       // Suppress overflow (bottom Row is too wide at 390px)
-      if (msg.contains('overflowed')) return;
+      if (msg.contains('overflowed')) {
+        return;
+      }
       // Suppress google_fonts errors
       if (msg.contains('google_fonts') ||
           msg.contains('GoogleFonts') ||
-          msg.contains('Failed to load font')) return;
+          msg.contains('Failed to load font')) {
+        return;
+      }
       origOnError?.call(details);
     };
     addTearDown(() => FlutterError.onError = origOnError);
