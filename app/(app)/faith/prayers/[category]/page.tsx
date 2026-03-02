@@ -18,31 +18,26 @@ export default function PrayerCategoryPage() {
   const label = CATEGORY_LABELS[category] ?? category;
 
   return (
-    <div className="min-h-dvh bg-faith-bg pb-[calc(56px+env(safe-area-inset-bottom))]">
-      {/* Header */}
-      <div className="px-base pt-[max(env(safe-area-inset-top),16px)]">
-        <div className="flex items-center gap-2 pt-2 pb-lg">
+    <div className="min-h-dvh bg-faith-bg pb-[calc(64px+env(safe-area-inset-bottom))]">
+      <div className="px-base pt-[max(env(safe-area-inset-top),20px)]">
+        <div className="flex items-center gap-2 pt-2 pb-6">
           <button
             type="button"
             onClick={() => router.back()}
-            className="flex items-center justify-center rounded-full p-1 text-brand transition-colors hover:bg-faith-warm active:bg-faith-warm"
+            className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-faith-warm active:bg-faith-warm cursor-pointer press-scale"
             aria-label="Natrag"
           >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={24} className="text-brand" />
           </button>
           <h1 className="faith-heading text-brand">{label}</h1>
         </div>
       </div>
 
-      {/* Prayer list */}
       <div className="px-base pb-6">
         {isPending ? (
           <ul className="space-y-3">
             {Array.from({ length: 5 }).map((_, i) => (
-              <li
-                key={i}
-                className="h-16 animate-pulse rounded-card bg-faith-warm"
-              />
+              <li key={i} className="h-16 animate-pulse rounded-2xl bg-faith-warm" />
             ))}
           </ul>
         ) : !prayers || prayers.length === 0 ? (
@@ -54,14 +49,12 @@ export default function PrayerCategoryPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedPrayer(prayer)}
-                  className="w-full rounded-card border border-gray-divider bg-card p-base text-left shadow-sm transition-shadow hover:shadow-md"
+                  className="w-full rounded-2xl border border-gray-divider bg-card p-5 text-left shadow-sm hover:border-faith-gold/40 hover:shadow-md transition-all duration-200 cursor-pointer press-scale"
                 >
                   <p className="font-medium text-brand">{prayer.title}</p>
-                  <p className="mt-1 line-clamp-2 text-sm text-gray">
-                    {prayer.body}
-                  </p>
+                  <p className="mt-1 line-clamp-2 text-sm text-gray">{prayer.body}</p>
                   {prayer.source && (
-                    <span className="mt-2 inline-block rounded-full bg-faith-gold/10 px-sm py-xs text-[11px] text-faith-gold">
+                    <span className="mt-2 inline-block rounded-full bg-faith-gold/10 px-3 py-1 text-[11px] text-faith-gold">
                       {prayer.source}
                     </span>
                   )}
@@ -72,7 +65,6 @@ export default function PrayerCategoryPage() {
         )}
       </div>
 
-      {/* Prayer detail drawer */}
       <PrayerDetailDrawer
         prayer={selectedPrayer}
         open={!!selectedPrayer}
