@@ -7,6 +7,7 @@ import '../features/auth/screens/login_screen.dart';
 import '../features/dashboard/screens/dashboard_screen.dart';
 import '../features/tasks/screens/tasks_screen.dart';
 import '../features/faith/screens/faith_home_screen.dart';
+import '../features/faith/screens/prayer_list_screen.dart';
 import '../features/faith/screens/saint_detail_screen.dart';
 import '../features/settings/screens/more_screen.dart';
 import 'constants.dart';
@@ -63,6 +64,16 @@ final appRouter = GoRouter(
           GoRoute(
             path: '/faith',
             builder: (context, state) => const FaithHomeScreen(),
+            routes: [
+              GoRoute(
+                path: 'prayers',
+                parentNavigatorKey: _rootNavigatorKey,
+                builder: (context, state) {
+                  final category = state.extra as String? ?? 'daily_life';
+                  return PrayerListScreen(category: category);
+                },
+              ),
+            ],
           ),
         ]),
         StatefulShellBranch(routes: [

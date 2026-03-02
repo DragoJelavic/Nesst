@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/supabase_client.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../models/prayer.dart';
 import '../models/saint.dart';
 
 /// Today's saint based on feast_month and feast_day.
@@ -79,4 +80,63 @@ final prayForSaintProvider = Provider<Future<void> Function()>((ref) {
     ref.invalidate(prayerStreakProvider);
     ref.invalidate(couplePrayerDaysProvider);
   };
+});
+
+// ---------------------------------------------------------------------------
+// Prayer providers
+// ---------------------------------------------------------------------------
+
+/// The 10 prayer category keys.
+final prayerCategoriesProvider = Provider<List<String>>((ref) {
+  return [
+    'daily_life',
+    'hard_times',
+    'marriage',
+    'family',
+    'by_saint',
+    'novenas',
+    'seasonal',
+    'healing',
+    'gratitude',
+    'work',
+  ];
+});
+
+/// Prayers filtered by category.
+final prayersByCategoryProvider =
+    FutureProvider.family<List<Prayer>, String>((ref, category) async {
+  final response = await SupabaseConfig.client
+      .from('prayers')
+      .select()
+      .eq('category', category)
+      .order('title');
+  return (response as List).map((r) => Prayer.fromJson(r as Map<String, dynamic>)).toList();
+});
+
+/// Search query state.
+final prayerSearchProvider = StateProvider<String>((ref) => '');
+
+/// Search prayers by title (ilike).
+final searchPrayersProvider = FutureProvider<List<Prayer>>((ref) async {
+  final query = ref.watch(prayerSearchProvider);
+  if (query.trim().isEmpty) return [];
+
+  final response = await SupabaseConfig.client
+      .from('prayers')
+      .select()
+      .ilike('title', '%${query.trim()}%')
+      .limit(20);
+  return (response as List).map((r) => Prayer.fromJson(r as Map<String, dynamic>)).toList();
+});
+
+/// Single prayer by ID.
+final prayerByIdProvider =
+    FutureProvider.family<Prayer?, String>((ref, id) async {
+  final response = await SupabaseConfig.client
+      .from('prayers')
+      .select()
+      .eq('id', id)
+      .maybeSingle();
+  if (response == null) return null;
+  return Prayer.fromJson(response);
 });
