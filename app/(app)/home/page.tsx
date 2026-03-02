@@ -87,7 +87,7 @@ export default function HomePage() {
           <ul className="flex flex-col gap-3">
             {myTasksToday.slice(0, 3).map((task) => (
               <li key={task.id}>
-                <TaskRow task={task} userId={user?.id ?? null} onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} />
+                <TaskRow task={task} userId={user?.id ?? null} onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} onEdit={() => {}} />
               </li>
             ))}
           </ul>
@@ -104,7 +104,7 @@ export default function HomePage() {
             <ul className="flex flex-col gap-3">
               {partnerTasksToday.slice(0, 3).map((task) => (
                 <li key={task.id}>
-                  <TaskRow task={task} userId={user?.id ?? null} isPartnerTask onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} />
+                  <TaskRow task={task} userId={user?.id ?? null} isPartnerTask onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} onEdit={() => {}} />
                 </li>
               ))}
             </ul>

@@ -1,4 +1,5 @@
 export const PRAYER_CATEGORIES = [
+  { key: "krunica", icon: "CircleDot" },
   { key: "daily_life", icon: "Sun" },
   { key: "hard_times", icon: "Heart" },
   { key: "marriage", icon: "Users" },
@@ -12,6 +13,7 @@ export const PRAYER_CATEGORIES = [
 ] as const;
 
 export const CATEGORY_LABELS: Record<string, string> = {
+  krunica: "Krunica",
   daily_life: "Svakodnevica",
   hard_times: "Teška vremena",
   marriage: "Brak",

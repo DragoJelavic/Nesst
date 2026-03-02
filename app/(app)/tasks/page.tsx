@@ -1,21 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Inbox } from "lucide-react";
+import { Inbox } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { useTasks } from "@/lib/hooks/use-tasks";
 import type { TaskSegment } from "@/lib/hooks/use-tasks";
 import { S } from "@/lib/strings";
 import { cn } from "@/lib/utils";
 import { TaskRow } from "@/components/app/task-row";
-import { AddTaskDrawer } from "@/components/app/add-task-drawer";
+import { TaskFormDrawer } from "@/components/app/task-form-drawer";
 import type { Task } from "@/lib/types";
 
 const SEGMENTS: { key: TaskSegment; label: string }[] = [
-  { key: "today", label: S.today },
-  { key: "all",   label: S.all },
-  { key: "mine",  label: S.mine },
-  { key: "done",  label: S.done },
+  { key: "today",   label: S.today },
+  { key: "overdue", label: S.dospijeva },
+  { key: "all",     label: S.all },
+  { key: "mine",    label: S.mine },
+  { key: "done",    label: S.done },
 ];
 
 export default function TasksPage() {
@@ -23,14 +25,27 @@ export default function TasksPage() {
   const coupleId = profile?.couple_id ?? null;
   const userId   = user?.id ?? null;
 
-  const { tasks, isLoading, segment, setSegment, toggleComplete, deleteTask, createTask } =
+  const { tasks, isLoading, segment, setSegment, toggleComplete, deleteTask, createTask, updateTask } =
     useTasks(coupleId, userId);
 
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [addOpen, setAddOpen]       = useState(false);
+  const [editTask, setEditTask]     = useState<Task | null>(null);
 
-  function handleSave(taskData: Partial<Task>) {
+  function handleAdd(taskData: Partial<Task>) {
     createTask.mutate(taskData);
-    setDrawerOpen(false);
+    setAddOpen(false);
+  }
+
+  function handleEdit(updates: Partial<Task>) {
+    if (!editTask) return;
+    updateTask.mutate({ taskId: editTask.id, updates });
+    setEditTask(null);
+  }
+
+  function handleDelete() {
+    if (!editTask) return;
+    deleteTask.mutate(editTask.id);
+    setEditTask(null);
   }
 
   return (
@@ -75,7 +90,7 @@ export default function TasksPage() {
                   userId={userId}
                   isPartnerTask={!!task.assigned_to && task.assigned_to !== userId}
                   onToggle={(taskId, completing) => toggleComplete.mutate({ taskId, completing })}
-                  onDelete={(taskId) => deleteTask.mutate(taskId)}
+                  onEdit={setEditTask}
                 />
               </li>
             ))}
@@ -86,13 +101,31 @@ export default function TasksPage() {
       <button
         type="button"
         aria-label="Novi zadatak"
-        onClick={() => setDrawerOpen(true)}
+        onClick={() => setAddOpen(true)}
         className="fixed bottom-[calc(72px+env(safe-area-inset-bottom))] right-4 z-30 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-accent text-white shadow-lg press-scale transition-all duration-200"
       >
         <Plus size={26} strokeWidth={2.5} />
       </button>
 
-      <AddTaskDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} onSave={handleSave} userId={userId} coupleId={coupleId} />
+      {/* Add drawer */}
+      <TaskFormDrawer
+        open={addOpen}
+        onClose={() => setAddOpen(false)}
+        onSave={handleAdd}
+        userId={userId}
+        coupleId={coupleId}
+      />
+
+      {/* Edit drawer */}
+      <TaskFormDrawer
+        open={!!editTask}
+        onClose={() => setEditTask(null)}
+        onSave={handleEdit}
+        onDelete={handleDelete}
+        userId={userId}
+        coupleId={coupleId}
+        task={editTask ?? undefined}
+      />
     </div>
   );
 }
