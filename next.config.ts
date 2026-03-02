@@ -1,10 +1,14 @@
 import type { NextConfig } from "next";
+import withPWA from "@ducanh2912/next-pwa";
 
 const nextConfig: NextConfig = {
-  // PWA support via @ducanh2912/next-pwa — enable when building for production
-  // import withPWAInit from "@ducanh2912/next-pwa";
-  // const withPWA = withPWAInit({ dest: "public", disable: process.env.NODE_ENV === "development" });
-  // export default withPWA(nextConfig);
+  // Silence Turbopack warning about webpack config injected by next-pwa (used only in --webpack builds)
+  turbopack: {},
 };
 
-export default nextConfig;
+export default withPWA({
+  dest: "public",
+  disable: process.env.NODE_ENV === "development",
+  cacheOnFrontEndNav: true,
+  aggressiveFrontEndNavCaching: true,
+})(nextConfig);

@@ -1,35 +1,50 @@
 # Nesst — Catholic Couple's App
 
 ## Project
-Flutter + Supabase app for Catholic couples. MVP: 5 screens, 5 weeks.
+Next.js 15 + Supabase app for Catholic couples. MVP: 5 screens.
 Core loop: open → pray → check tasks → close.
 
 ## Critical Rules
-1. **ALL UI text in Croatian** — use `S` class from `lib/core/strings.dart`
+1. **ALL UI text in Croatian** — use `S` object from `lib/strings.ts`
 2. Croatian Localization doc (`docs/Nesst Croatian Localization.docx`) overrides all other docs for text
 3. Gender-aware text: `molio/molila` based on `profile.gender` ('M'/'F')
-4. Croatian date format: `DateFormat('EEEE, d. MMMM', 'hr')` with `intl` package
+4. Croatian date format: `format(date, 'EEEE, d. MMMM', { locale: hr })` with `date-fns/locale/hr`
 5. Every Claude Code prompt should end with: "VAŽNO: Sav UI tekst na HRVATSKOM."
 
 ## Tech Stack
-- Flutter (feature-first: `lib/core/` + `lib/features/{auth,dashboard,tasks,faith,settings}/`)
-- Supabase (Postgres, Auth, Realtime, RLS, Edge Functions)
-- flutter_riverpod (state management)
-- go_router (navigation with ShellRoute bottom tabs)
-- Apple Sign In (native iOS) + email fallback
+- **Next.js 15** (App Router), TypeScript, Tailwind CSS v4, shadcn/ui
+- **Supabase** (@supabase/ssr — browser client, server client, middleware client)
+- **State**: TanStack Query (staleTime 60s) + Supabase realtime channels
+- **Auth**: Apple Sign In (OAuth via signInWithOAuth) + email/password fallback
+- **Packages**: sonner (toasts), react-hook-form, date-fns, vaul (drawers), @use-gesture/react, lucide-react
+- **Testing**: Vitest (unit), Playwright (E2E)
 
 ## Architecture
 ```
-lib/
-  core/           → theme.dart, constants.dart, strings.dart, supabase_client.dart, router.dart
-  features/
-    auth/         → screens/, providers/, models/
-    dashboard/    → screens/, widgets/
-    tasks/        → screens/, providers/, models/, widgets/
-    faith/        → screens/, providers/, models/, widgets/
-    settings/     → screens/
-  main.dart
+app/(auth)/           → login, partner-invite (no bottom tabs)
+app/(app)/            → home, tasks, faith, more (with bottom tab bar)
+app/auth/callback/    → OAuth code exchange
+lib/supabase/         → client.ts (browser), server.ts (server), middleware.ts (middleware)
+lib/hooks/            → use-auth.ts, use-couple.ts, use-tasks.ts, use-saint.ts,
+                        use-prayers.ts, use-prayer-streak.ts, use-pray.ts
+lib/utils/            → dates.ts, auth-errors.ts, share.ts
+lib/                  → strings.ts, constants.ts, types.ts, providers.tsx
+components/ui/        → shadcn/ui components
+components/app/       → tab-bar, saint-card, pray-button, couple-pulse-badge,
+                        stats-row, task-row, add-task-drawer, category-card,
+                        prayer-detail-drawer, edit-profile-drawer, gender-chip
+middleware.ts         → protects all routes; unauthenticated → /login
+tests/unit/           → Vitest unit tests
+e2e/                  → Playwright E2E tests
 ```
+
+## Coding Rules
+- Use `createClient()` from `@/lib/supabase/client` in client components
+- Use `createClient()` from `@/lib/supabase/server` in server components and route handlers
+- TanStack Query keys: `["entity", id]` pattern (e.g. `["tasks", coupleId]`)
+- Realtime: invalidate `queryClient` on `postgres_changes`; always cleanup channel in `useEffect` return
+- Drawers use `vaul` via shadcn's `Drawer` component
+- All pages are `"use client"` unless they are pure server components
 
 ## Design System (from React prototype: `docs/Nesst Prototip HR.pdf`)
 Colors:

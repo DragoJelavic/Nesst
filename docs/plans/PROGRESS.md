@@ -119,15 +119,45 @@
 
 ---
 
-## ⏳ Not done yet
+## ✅ Tests
+
+| What | File | Result |
+|------|------|--------|
+| Vitest config | `vitest.config.ts` | node env, @vitejs/plugin-react, @/* alias |
+| Test setup | `tests/setup.ts` | @testing-library/jest-dom |
+| Type helpers | `tests/unit/types.test.ts` | 12 tests — isMale, isTaskOverdue, isTaskDueToday |
+| Date utils | `tests/unit/dates.test.ts` | 16 tests — 6 date functions, Croatian formatting |
+| Auth error mapping | `tests/unit/auth-errors.test.ts` | 18 tests — mapAuthError Croatian strings |
+| Playwright config | `playwright.config.ts` | chromium, webServer auto-start, trace on retry |
+| Auth E2E | `e2e/auth.spec.ts` | 11 tests — redirects, page structure, validation |
+| Navigation E2E | `e2e/navigation.spec.ts` | 10 tests — protected routes, no infinite loops |
+| Faith E2E | `e2e/faith.spec.ts` | 21 tests — all 10 prayer category route redirects |
+
+Vitest: **46/46 passing** (271ms)
+Playwright: **42 tests listed**, run with `npx playwright test` (requires `npm run dev`)
+
+---
+
+## ✅ Final polish
+
+| What | Details |
+|------|---------|
+| CLAUDE.md update | Rewritten for Next.js — stack, architecture, coding rules, date-fns Croatian dates |
+| PWA re-enabled | `@ducanh2912/next-pwa` v10 working; root cause was Turbopack + webpack conflict; fixed with `turbopack: {}` in config + `next build --webpack` for production; sw.js + workbox generated |
+
+---
+
+## Notes
 
 | What | Notes |
 |------|-------|
-| Tests | Vitest unit + Playwright E2E (plan tasks 17-18) |
-| CLAUDE.md update | Reflect Next.js stack (plan task 17) |
-| PWA config | next-pwa webpack wrapper disabled due to build conflict — re-enable once stable |
-| Middleware couple-check | Authed user with couple should redirect `/partner-invite` → `/home` (currently always lands on partner-invite) |
+| Middleware couple-check | Handled at page level: partner-invite redirects to /home if profile.couple_id + name + gender set |
 | Email on profiles | `profiles.email` column not in schema — app reads email from `auth.users` via `useAuth().user.email` |
+| Playwright live run | Requires real Supabase env + test credentials — run manually with `npx playwright test` |
+
+---
+
+## All done. Build clean. 46 unit tests passing.
 
 ---
 
