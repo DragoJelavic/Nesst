@@ -1,6 +1,9 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { format, addDays, parseISO, isToday, isBefore, startOfToday } from "date-fns";
+import { hr } from "date-fns/locale/hr";
+import { S } from "@/lib/strings";
 import type { Task } from "@/lib/types";
 
 interface TaskRowProps {
@@ -9,7 +12,7 @@ interface TaskRowProps {
   partnerInitial?: string;
   isPartnerTask?: boolean;
   onToggle: (taskId: string, completing: boolean) => void;
-  onDelete?: (taskId: string) => void;
+  onEdit: (task: Task) => void;
 }
 
 const PRIORITY_BORDER: Record<Task["priority"], string> = {
@@ -18,31 +21,46 @@ const PRIORITY_BORDER: Record<Task["priority"], string> = {
   low:    "border-l-4 border-l-gray-light",
 };
 
+function formatDueLabel(dateStr: string): { label: string; overdue: boolean } {
+  const date = parseISO(dateStr);
+  const today = startOfToday();
+  const tomorrow = addDays(today, 1);
+  if (isToday(date)) return { label: S.dueDateToday, overdue: false };
+  if (date.getTime() === tomorrow.getTime()) return { label: S.dueDateTomorrow, overdue: false };
+  if (isBefore(date, today)) return { label: S.dueDateOverdue, overdue: true };
+  return { label: format(date, "EEE, d. MMM", { locale: hr }), overdue: false };
+}
+
 export function TaskRow({
   task,
   userId,
   partnerInitial = "P",
   isPartnerTask = false,
   onToggle,
-  onDelete,
+  onEdit,
 }: TaskRowProps) {
   const isOwnTask      = task.assigned_to === userId;
   const hasAssignee    = !!task.assigned_to;
   const displayInitial = hasAssignee ? (isOwnTask ? "J" : partnerInitial) : null;
+  const dueLabel       = task.due_date ? formatDueLabel(task.due_date) : null;
 
   return (
     <div
+      role="button"
+      tabIndex={0}
+      onClick={() => onEdit(task)}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onEdit(task); }}
       className={cn(
-        "flex items-center gap-3 rounded-2xl border border-gray-divider bg-card px-4 py-3 shadow-sm transition-all duration-200",
+        "flex items-center gap-3 rounded-2xl border border-gray-divider bg-card px-4 py-3 shadow-sm transition-all duration-200 cursor-pointer hover:shadow-md active:scale-[0.99]",
         PRIORITY_BORDER[task.priority],
         isPartnerTask && "opacity-70"
       )}
     >
-      {/* Checkbox */}
+      {/* Checkbox — stops propagation so clicking it doesn't open edit */}
       <button
         type="button"
         aria-label={task.is_completed ? "Označi kao nedovršeno" : "Označi kao dovršeno"}
-        onClick={() => onToggle(task.id, !task.is_completed)}
+        onClick={(e) => { e.stopPropagation(); onToggle(task.id, !task.is_completed); }}
         className={cn(
           "flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-all duration-200 press-scale",
           task.is_completed ? "bg-success" : "border-2 border-gray-light bg-transparent"
@@ -55,41 +73,38 @@ export function TaskRow({
         )}
       </button>
 
-      {/* Title */}
-      <span
-        className={cn(
-          "flex-1 text-sm",
+      {/* Title + due date */}
+      <div className="min-w-0 flex-1">
+        <p className={cn(
+          "text-sm",
           task.is_completed ? "text-gray line-through" : "font-medium text-brand"
+        )}>
+          {task.title}
+        </p>
+        {dueLabel && !task.is_completed && (
+          <p className={cn(
+            "mt-0.5 text-xs",
+            dueLabel.overdue ? "font-medium text-pulse" : "text-gray"
+          )}>
+            {dueLabel.label}
+          </p>
         )}
-      >
-        {task.title}
-      </span>
-
-      {/* Assignee + delete */}
-      <div className="flex items-center gap-2">
-        {hasAssignee && displayInitial && (
-          <span
-            className={cn(
-              "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white",
-              isOwnTask ? "bg-his" : "bg-hers"
-            )}
-          >
-            {displayInitial}
-          </span>
-        )}
-        {onDelete && (
-          <button
-            type="button"
-            aria-label="Obriši zadatak"
-            onClick={() => onDelete(task.id)}
-            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-gray transition-all duration-200 hover:bg-pulse/10 hover:text-pulse press-scale"
-          >
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-              <path d="M1 1L9 9M9 1L1 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </button>
+        {task.description && !task.is_completed && (
+          <p className="mt-0.5 truncate text-xs text-gray">{task.description}</p>
         )}
       </div>
+
+      {/* Assignee chip */}
+      {hasAssignee && displayInitial && (
+        <span
+          className={cn(
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white",
+            isOwnTask ? "bg-his" : "bg-hers"
+          )}
+        >
+          {displayInitial}
+        </span>
+      )}
     </div>
   );
 }
