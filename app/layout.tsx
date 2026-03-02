@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Lora, Playfair_Display } from "next/font/google";
+import { Providers } from "@/lib/providers";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
@@ -28,7 +29,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="hr" className={`${inter.variable} ${lora.variable} ${playfair.variable}`}>
-      <body className="bg-bg font-sans text-brand antialiased">{children}</body>
+      <body className="bg-bg font-sans text-brand antialiased">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
