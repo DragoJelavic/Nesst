@@ -48,7 +48,6 @@ export function useHasPrayedToday(userId: string | null) {
         .from("prayer_completions")
         .select("id", { count: "exact", head: true })
         .eq("user_id", userId)
-        .eq("prayer_type", "saint")
         .gte("completed_at", today);
       return (count ?? 0) > 0;
     },

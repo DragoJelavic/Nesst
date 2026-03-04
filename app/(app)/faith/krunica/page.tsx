@@ -8,6 +8,7 @@ import { usePrayerStreak } from "@/lib/hooks/use-prayer-streak";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createClient } from "@/lib/supabase/client";
 import { S } from "@/lib/strings";
+import { haptic } from "@/lib/utils/haptics";
 import {
   getMysterySetForDay,
   MYSTERY_SETS,
@@ -178,7 +179,7 @@ export default function KrunicaPage() {
 
           <button
             type="button"
-            onClick={() => finishMutation.mutate()}
+            onClick={() => { haptic("heavy"); finishMutation.mutate(); }}
             disabled={finishMutation.isPending || completed}
             className="mt-6 w-full rounded-full bg-faith-gold py-3 text-sm font-semibold text-white transition-all duration-200 press-scale hover:bg-faith-gold/90 disabled:opacity-50 cursor-pointer"
           >

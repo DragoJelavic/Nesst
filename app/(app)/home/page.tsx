@@ -6,7 +6,7 @@ import { hr } from "date-fns/locale";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { useTasks } from "@/lib/hooks/use-tasks";
-import { useSaint } from "@/lib/hooks/use-saint";
+import { usePartner } from "@/lib/hooks/use-partner";
 import { usePray } from "@/lib/hooks/use-pray";
 import { useHasPrayedToday, usePrayerStreak, useCouplePrayerDays } from "@/lib/hooks/use-prayer-streak";
 import { createClient } from "@/lib/supabase/client";
@@ -34,8 +34,10 @@ export default function HomePage() {
 
   const { myTasksToday, partnerTasksToday, completedTodayCount, toggleComplete } =
     useTasks(couple?.id ?? null, user?.id ?? null);
+  const { data: partner } = usePartner(user?.id ?? null, couple?.id ?? null);
+  const partnerInitial = partner?.name?.charAt(0) ?? "P";
+  const partnerIsMale  = partner?.gender === "M";
 
-  const saintQ      = useSaint();
   const hasPrayedQ  = useHasPrayedToday(user?.id ?? null);
   const prayMut     = usePray(user?.id ?? null, couple?.id ?? null);
   const streakQ     = usePrayerStreak(user?.id ?? null);
@@ -69,7 +71,7 @@ export default function HomePage() {
       </div>
 
       {/* Saint card */}
-      <SaintCard saint={saintQ.data} loading={saintQ.isPending} />
+      <SaintCard />
 
       {/* Pray button */}
       <PrayButton
@@ -87,7 +89,7 @@ export default function HomePage() {
           <ul className="flex flex-col gap-3">
             {myTasksToday.slice(0, 3).map((task) => (
               <li key={task.id}>
-                <TaskRow task={task} userId={user?.id ?? null} onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} onEdit={() => {}} />
+                <TaskRow task={task} userId={user?.id ?? null} partnerInitial={partnerInitial} onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} onEdit={() => {}} />
               </li>
             ))}
           </ul>
@@ -97,14 +99,14 @@ export default function HomePage() {
       {/* Partner tasks */}
       {hasPartner && (
         <div className="opacity-70">
-          <p className="faith-label mb-3">{S.partnerTasks(true)}</p>
+          <p className="faith-label mb-3">{S.partnerTasks(partnerIsMale)}</p>
           {partnerTasksToday.length === 0 ? (
             <p className="text-sm text-gray">{S.allDone}</p>
           ) : (
             <ul className="flex flex-col gap-3">
               {partnerTasksToday.slice(0, 3).map((task) => (
                 <li key={task.id}>
-                  <TaskRow task={task} userId={user?.id ?? null} isPartnerTask onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} onEdit={() => {}} />
+                  <TaskRow task={task} userId={user?.id ?? null} partnerInitial={partnerInitial} isPartnerTask onToggle={(id, c) => toggleComplete.mutate({ taskId: id, completing: c })} onEdit={() => {}} />
                 </li>
               ))}
             </ul>

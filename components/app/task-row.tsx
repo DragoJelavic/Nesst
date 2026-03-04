@@ -3,7 +3,9 @@
 import { cn } from "@/lib/utils";
 import { format, addDays, parseISO, isToday, isBefore, startOfToday } from "date-fns";
 import { hr } from "date-fns/locale/hr";
+import { Repeat2 } from "lucide-react";
 import { S } from "@/lib/strings";
+import { haptic } from "@/lib/utils/haptics";
 import type { Task } from "@/lib/types";
 
 interface TaskRowProps {
@@ -60,7 +62,7 @@ export function TaskRow({
       <button
         type="button"
         aria-label={task.is_completed ? "Označi kao nedovršeno" : "Označi kao dovršeno"}
-        onClick={(e) => { e.stopPropagation(); onToggle(task.id, !task.is_completed); }}
+        onClick={(e) => { e.stopPropagation(); haptic("medium"); onToggle(task.id, !task.is_completed); }}
         className={cn(
           "flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full transition-all duration-200 press-scale",
           task.is_completed ? "bg-success" : "border-2 border-gray-light bg-transparent"
@@ -88,6 +90,11 @@ export function TaskRow({
           )}>
             {dueLabel.label}
           </p>
+        )}
+        {task.is_recurring && !task.is_completed && (
+          <span className="mt-0.5 inline-flex items-center gap-1 text-xs text-gray">
+            <Repeat2 size={12} />
+          </span>
         )}
         {task.description && !task.is_completed && (
           <p className="mt-0.5 truncate text-xs text-gray">{task.description}</p>

@@ -62,6 +62,13 @@ export const S = {
   noTasks: "Nema zadataka",
   allDone: "Sve je gotovo!",
 
+  // Recurrence
+  recurrence: "Ponavljanje",
+  recurrenceOnce: "Jednom",
+  recurrenceDaily: "Svaki dan",
+  recurrenceWeekly: "Svaki tjedan",
+  recurrenceMonthly: "Svaki mjesec",
+
   // Tasks – new
   editTask: "Uredi zadatak",
   deleteTask: "Obriši zadatak",

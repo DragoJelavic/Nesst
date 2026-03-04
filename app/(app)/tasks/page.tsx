@@ -5,6 +5,7 @@ import { Inbox } from "lucide-react";
 import { Plus } from "lucide-react";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { useTasks } from "@/lib/hooks/use-tasks";
+import { usePartner } from "@/lib/hooks/use-partner";
 import type { TaskSegment } from "@/lib/hooks/use-tasks";
 import { S } from "@/lib/strings";
 import { cn } from "@/lib/utils";
@@ -27,6 +28,8 @@ export default function TasksPage() {
 
   const { tasks, isLoading, segment, setSegment, toggleComplete, deleteTask, createTask, updateTask } =
     useTasks(coupleId, userId);
+  const { data: partner } = usePartner(userId, coupleId);
+  const partnerInitial = partner?.name?.charAt(0) ?? "P";
 
   const [addOpen, setAddOpen]       = useState(false);
   const [editTask, setEditTask]     = useState<Task | null>(null);
@@ -88,6 +91,7 @@ export default function TasksPage() {
                 <TaskRow
                   task={task}
                   userId={userId}
+                  partnerInitial={partnerInitial}
                   isPartnerTask={!!task.assigned_to && task.assigned_to !== userId}
                   onToggle={(taskId, completing) => toggleComplete.mutate({ taskId, completing })}
                   onEdit={setEditTask}
@@ -114,6 +118,8 @@ export default function TasksPage() {
         onSave={handleAdd}
         userId={userId}
         coupleId={coupleId}
+        partnerId={partner?.id ?? null}
+        partnerName={partner?.name ?? null}
       />
 
       {/* Edit drawer */}
@@ -124,6 +130,8 @@ export default function TasksPage() {
         onDelete={handleDelete}
         userId={userId}
         coupleId={coupleId}
+        partnerId={partner?.id ?? null}
+        partnerName={partner?.name ?? null}
         task={editTask ?? undefined}
       />
     </div>

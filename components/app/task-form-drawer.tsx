@@ -18,6 +18,7 @@ import type { Task } from "@/lib/types";
 type Priority = Task["priority"];
 type Category = Task["category"];
 type DueOption = "today" | "tomorrow" | "nextWeek" | "none";
+type RecurrenceOption = "none" | "daily" | "weekly" | "monthly";
 
 interface TaskFormDrawerProps {
   open: boolean;
@@ -26,6 +27,8 @@ interface TaskFormDrawerProps {
   onDelete?: () => void;
   userId: string | null;
   coupleId: string | null;
+  partnerId?: string | null;
+  partnerName?: string | null;
   task?: Task; // if provided → edit mode
 }
 
@@ -50,6 +53,13 @@ const DUE_OPTIONS: { key: DueOption; label: string }[] = [
   { key: "none",     label: S.noDate },
 ];
 
+const RECURRENCE_OPTIONS: { key: RecurrenceOption; label: string; rule: string | null }[] = [
+  { key: "none",    label: S.recurrenceOnce,    rule: null },
+  { key: "daily",   label: S.recurrenceDaily,   rule: "FREQ=DAILY" },
+  { key: "weekly",  label: S.recurrenceWeekly,  rule: "FREQ=WEEKLY" },
+  { key: "monthly", label: S.recurrenceMonthly, rule: "FREQ=MONTHLY" },
+];
+
 function resolveDueDate(opt: DueOption): string | null {
   const now = new Date();
   if (opt === "today")    return format(now, "yyyy-MM-dd");
@@ -67,8 +77,16 @@ function dueDateToOption(dateStr: string | null): DueOption {
   return "none";
 }
 
+function recurrenceRuleToOption(rule: string | null): RecurrenceOption {
+  if (!rule) return "none";
+  if (rule.includes("DAILY")) return "daily";
+  if (rule.includes("WEEKLY")) return "weekly";
+  if (rule.includes("MONTHLY")) return "monthly";
+  return "none";
+}
+
 export function TaskFormDrawer({
-  open, onClose, onSave, onDelete, userId, coupleId, task,
+  open, onClose, onSave, onDelete, userId, coupleId, partnerId, partnerName, task,
 }: TaskFormDrawerProps) {
   const isEdit = !!task;
   const [title, setTitle]         = useState("");
@@ -77,6 +95,7 @@ export function TaskFormDrawer({
   const [dueOption, setDueOption] = useState<DueOption>("none");
   const [category, setCategory]   = useState<Category>("general");
   const [notes, setNotes]         = useState("");
+  const [recurrence, setRecurrence] = useState<RecurrenceOption>("none");
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -88,9 +107,11 @@ export function TaskFormDrawer({
         setDueOption(dueDateToOption(task.due_date));
         setCategory(task.category);
         setNotes(task.description ?? "");
+        setRecurrence(recurrenceRuleToOption(task.recurrence_rule));
       } else {
         setTitle(""); setAssignee(null); setPriority("medium");
         setDueOption("none"); setCategory("general"); setNotes("");
+        setRecurrence("none");
         setTimeout(() => inputRef.current?.focus(), 150);
       }
     }
@@ -98,6 +119,7 @@ export function TaskFormDrawer({
 
   function handleSave() {
     if (!title.trim()) return;
+    const selectedRecurrence = RECURRENCE_OPTIONS.find((r) => r.key === recurrence);
     onSave({
       title: title.trim(),
       description: notes.trim() || null,
@@ -105,12 +127,16 @@ export function TaskFormDrawer({
       priority,
       due_date: resolveDueDate(dueOption),
       category,
+      is_recurring: recurrence !== "none",
+      recurrence_rule: selectedRecurrence?.rule ?? null,
       ...(isEdit ? {} : {
         couple_id: coupleId ?? undefined,
         created_by: userId ?? undefined,
       }),
     } as Partial<Task>);
   }
+
+  const partnerFirstName = partnerName?.split(" ")[0] ?? null;
 
   return (
     <Drawer open={open} onOpenChange={(v) => { if (!v) onClose(); }}>
@@ -134,6 +160,11 @@ export function TaskFormDrawer({
           <ChipSection label={S.assignTo}>
             <Chip selected={assignee === null}   onClick={() => setAssignee(null)}>{S.either}</Chip>
             <Chip selected={assignee === userId} onClick={() => setAssignee(userId)}>{S.me}</Chip>
+            {partnerId && partnerFirstName && (
+              <Chip selected={assignee === partnerId} onClick={() => setAssignee(partnerId)}>
+                {partnerFirstName}
+              </Chip>
+            )}
           </ChipSection>
 
           <ChipSection label={S.priority}>
@@ -148,6 +179,14 @@ export function TaskFormDrawer({
           <ChipSection label={S.due}>
             {DUE_OPTIONS.map(({ key, label }) => (
               <Chip key={key} selected={dueOption === key} onClick={() => setDueOption(key)}>
+                {label}
+              </Chip>
+            ))}
+          </ChipSection>
+
+          <ChipSection label={S.recurrence}>
+            {RECURRENCE_OPTIONS.map(({ key, label }) => (
+              <Chip key={key} selected={recurrence === key} onClick={() => setRecurrence(key)}>
                 {label}
               </Chip>
             ))}

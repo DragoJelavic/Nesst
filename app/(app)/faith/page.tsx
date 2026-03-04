@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Flame } from "lucide-react";
 import { useAuth } from "@/lib/hooks/use-auth";
-import { useSaint } from "@/lib/hooks/use-saint";
 import { usePrayerStreak } from "@/lib/hooks/use-prayer-streak";
 import { usePrayerSearch } from "@/lib/hooks/use-prayers";
 import { S } from "@/lib/strings";
+import { getLiturgicalSeasonLabel } from "@/lib/utils/liturgical-season";
 import { PRAYER_CATEGORIES, CATEGORY_LABELS } from "@/lib/constants";
 import { SaintCard } from "@/components/app/saint-card";
 import { CategoryCard } from "@/components/app/category-card";
@@ -15,7 +15,6 @@ import type { Prayer } from "@/lib/types";
 
 export default function FaithPage() {
   const { user } = useAuth();
-  const saintQ  = useSaint();
   const streakQ = usePrayerStreak(user?.id ?? null);
   const { query, setQuery, results } = usePrayerSearch();
   const [selectedPrayer, setSelectedPrayer] = useState<Prayer | null>(null);
@@ -25,11 +24,11 @@ export default function FaithPage() {
       <div className="px-base pb-6 pt-[max(env(safe-area-inset-top),20px)]">
         <div className="pt-4 pb-6">
           <h1 className="faith-heading text-brand">{S.faith}</h1>
-          <p className="faith-patronage mt-1">{S.ordinaryTime}</p>
+          <p className="faith-patronage mt-1">{getLiturgicalSeasonLabel()}</p>
         </div>
 
         <div className="mb-5">
-          <SaintCard saint={saintQ.data} loading={saintQ.isPending} />
+          <SaintCard />
         </div>
 
         {/* Streak card */}
